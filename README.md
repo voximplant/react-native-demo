@@ -11,6 +11,9 @@ Demo application with a simple UI for audio and video calls.
 
 The demo application is written using functional components.
 
+## [CallApp2](CallApp2)
+Demo application with a simple UI for audio and video calls based on @voximplant/react-native-core v2+ package
+
 ## [ConferenceDemo](ConferenceDemo)
 The demo demonstrates conference call functionality of the Voximplant React Native SDK.
 
