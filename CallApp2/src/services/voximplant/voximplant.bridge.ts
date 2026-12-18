@@ -9,6 +9,9 @@
 export const { Client } =
   require('@voximplant/react-native-core/lib/module/features/client/public.js') as typeof import('@voximplant/react-native-core');
 
+export const { Core } =
+  require('@voximplant/react-native-core/lib/module/features/core/public.js') as typeof import('@voximplant/react-native-core');
+
 export const { ClientState } =
   require('@voximplant/react-native-core/lib/module/features/client/client.types.js') as typeof import('@voximplant/react-native-core');
 

@@ -1982,6 +1982,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-async-storage/async-storage@npm:^3.2.1":
+  version: 3.2.1
+  resolution: "@react-native-async-storage/async-storage@npm:3.2.1"
+  dependencies:
+    idb: "npm:8.0.3"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/d20fcc2f0a764fa739ff07cb95e5cb9279a4f20dc747f7090bcfbc6a730f655b4aa2c26303a83499458849b0835013a9d33c500c62d649f679f50b08a7698367
+  languageName: node
+  linkType: hard
+
 "@react-native/asset-utils@npm:0.88.2":
   version: 0.88.2
   resolution: "@react-native/asset-utils@npm:0.88.2"
@@ -2592,6 +2604,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@voximplant/react-native-calls@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@voximplant/react-native-calls@npm:2.0.0"
+  dependencies:
+    "@voximplant/react-native-shared": "npm:2.0.0"
+  peerDependencies:
+    "@voximplant/react-native-core": 2.0.0
+    "@voximplant/react-native-shared": 2.0.0
+    react: ^19.2.0
+    react-native: ">=0.77.0 <1.0.0"
+  checksum: 10c0/de35cec408c5cb1ba744573dd839d4b8bac9d96a90925488c9b036c81fc19ac4f55275aff4115fad06c6eb680c29b761b615c01a99fb0a8fa10567dce8d8237c
+  languageName: node
+  linkType: hard
+
 "@voximplant/react-native-core@npm:^2.0.0":
   version: 2.0.0
   resolution: "@voximplant/react-native-core@npm:2.0.0"
@@ -3193,11 +3219,15 @@ __metadata:
   resolution: "callapp2@workspace:."
   dependencies:
     "@expo/ui": "npm:~58.1.2"
+    "@react-native-async-storage/async-storage": "npm:^3.2.1"
     "@types/react": "npm:~19.3.0"
+    "@voximplant/react-native-calls": "npm:2.0.0"
     "@voximplant/react-native-core": "npm:^2.0.0"
     eslint: "npm:^9.17.0"
     eslint-config-expo: "npm:~58.0.4"
     expo: "npm:~58.1.3"
+    expo-asset: "npm:~58.0.21"
+    expo-audio: "npm:~58.0.12"
     expo-constants: "npm:~58.0.16"
     expo-device: "npm:~58.0.5"
     expo-font: "npm:~58.0.12"
@@ -4148,6 +4178,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-audio@npm:~58.0.12":
+  version: 58.0.12
+  resolution: "expo-audio@npm:58.0.12"
+  peerDependencies:
+    expo: "*"
+    expo-asset: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/c1ffbe74fd80d752678b66ad8196c951e4ced452dd5f8d8d6e2885d083ae573075b5aa123feee5d5f18a78a576d4aaa8e55ab874c4ae4f54962025cdba7cf618
+  languageName: node
+  linkType: hard
+
 "expo-constants@npm:~58.0.16":
   version: 58.0.16
   resolution: "expo-constants@npm:58.0.16"
@@ -5024,6 +5066,13 @@ __metadata:
   version: 1.1.0
   resolution: "hyphenate-style-name@npm:1.1.0"
   checksum: 10c0/bfe88deac2414a41a0d08811e277c8c098f23993d6a1eb17f14a0f11b54c4d42865a63d3cfe1914668eefb9a188e2de58f38b55a179a238fd1fef606893e194f
+  languageName: node
+  linkType: hard
+
+"idb@npm:8.0.3":
+  version: 8.0.3
+  resolution: "idb@npm:8.0.3"
+  checksum: 10c0/421cd9a3281b7564528857031cc33fd9e95753f8191e483054cb25d1ceea7303a0d1462f4f69f5b41606f0f066156999e067478abf2460dfcf9cab80dae2a2b2
   languageName: node
   linkType: hard
 

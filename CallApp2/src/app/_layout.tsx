@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { ReconnectingBanner } from '@/components/ReconnectingBanner';
 import { AppTheme } from '@/constants/theme';
 import { useSessionState } from '@/hooks/useSessionState';
-import { ClientState, voximplantService } from '@/services/voximplant';
+import { ClientState, initCalls, voximplantService } from '@/services/voximplant';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -16,10 +16,13 @@ const RootLayout = () => {
   const currentPath = usePathname();
   const isReconnecting = sessionState === ClientState.Reconnecting;
   const keepCurrentScreen = isReconnecting || sessionState === ClientState.Disconnecting;
+  const isLoggedInArea =
+    currentPath === '/main' || currentPath === '/call';
   const showMain =
-    sessionState === ClientState.LoggedIn || (keepCurrentScreen && currentPath === '/main');
+    sessionState === ClientState.LoggedIn || (keepCurrentScreen && isLoggedInArea);
 
   useEffect(() => {
+    initCalls();
     voximplantService
       .restoreSavedAuthentication()
       .catch(() => console.warn('Could not refresh the saved Voximplant credentials'))
@@ -46,6 +49,7 @@ const RootLayout = () => {
         </Stack.Protected>
         <Stack.Protected guard={showMain} redirectTo="login">
           <Stack.Screen name="main" />
+          <Stack.Screen name="call" />
         </Stack.Protected>
       </Stack>
       {isReconnecting && <ReconnectingBanner />}

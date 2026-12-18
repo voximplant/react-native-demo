@@ -35,7 +35,14 @@
         }
       ],
       "expo-secure-store",
-      "./plugins/with-voximplant-ios.js"
+      "./plugins/with-voximplant-ios.js",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow CallApp2 to use the microphone for calls."
+        }
+      ],
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,
