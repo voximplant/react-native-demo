@@ -12,6 +12,7 @@ import { AppTheme } from '@/constants/theme';
 import { useSessionState } from '@/hooks/useSessionState';
 import { voximplantService } from '@/services/voximplant';
 import { ClientState } from '@voximplant/react-native-core';
+import CallScreen from '@/screens/CallScreen';
 import LoginScreen from '@/screens/LoginScreen';
 import MainScreen from '@/screens/MainScreen';
 
@@ -31,7 +32,8 @@ export const RootNavigator = () => {
     isReconnecting || sessionState === ClientState.Disconnecting;
   const showMain =
     sessionState === ClientState.LoggedIn ||
-    (keepCurrentScreen && currentRoute === 'Main');
+    (keepCurrentScreen &&
+      (currentRoute === 'Main' || currentRoute === 'Call'));
 
   useEffect(() => {
     voximplantService
@@ -62,7 +64,7 @@ export const RootNavigator = () => {
 
   const syncRoute = () => {
     const route = navigationRef.getCurrentRoute()?.name;
-    if (route === 'Login' || route === 'Main') {
+    if (route === 'Login' || route === 'Main' || route === 'Call') {
       setCurrentRoute(route);
     }
   };
@@ -86,6 +88,7 @@ export const RootNavigator = () => {
           }}>
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Main" component={MainScreen} />
+          <Stack.Screen name="Call" component={CallScreen} />
         </Stack.Navigator>
       </NavigationContainer>
       {isReconnecting && <ReconnectingBanner />}
