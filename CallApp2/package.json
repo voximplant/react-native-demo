@@ -2,6 +2,7 @@
   "name": "callapp2",
   "version": "1.0.0",
   "main": "expo-router/entry",
+  "license": "Apache-2.0",
   "dependencies": {
     "@expo/ui": "~58.1.2",
     "@voximplant/react-native-core": "^2.0.0",
