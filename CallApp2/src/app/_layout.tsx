@@ -1,16 +1,17 @@
 import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ReconnectingBanner } from '@/components/ReconnectingBanner';
 import { AppTheme } from '@/constants/theme';
 import { useSessionState } from '@/hooks/useSessionState';
-import { ClientState } from '@/services/voximplant';
+import { ClientState, voximplantService } from '@/services/voximplant';
 
 SplashScreen.preventAutoHideAsync();
 
 const RootLayout = () => {
+  const [sessionReady, setSessionReady] = useState(false);
   const sessionState = useSessionState();
   const currentPath = usePathname();
   const isReconnecting = sessionState === ClientState.Reconnecting;
@@ -19,8 +20,17 @@ const RootLayout = () => {
     sessionState === ClientState.LoggedIn || (keepCurrentScreen && currentPath === '/main');
 
   useEffect(() => {
-    SplashScreen.hideAsync();
+    voximplantService
+      .restoreSavedAuthentication()
+      .catch(() => console.warn('Could not refresh the saved Voximplant credentials'))
+      .finally(() => setSessionReady(true));
   }, []);
+
+  useEffect(() => {
+    if (sessionReady) SplashScreen.hide();
+  }, [sessionReady]);
+
+  if (!sessionReady) return null;
 
   return (
     <>

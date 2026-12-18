@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -22,10 +22,6 @@ import {
   type ClientStateType,
   voximplantService,
 } from '@/services/voximplant';
-import {
-  loadCredentials,
-  saveCredentials,
-} from '@/storage/credentials.storage';
 
 const progressMessages: Partial<Record<ClientStateType, string>> = {
   [ClientState.Connecting]: 'Connecting…',
@@ -36,51 +32,31 @@ const progressMessages: Partial<Record<ClientStateType, string>> = {
 
 const LoginScreen = () => {
   const sessionState = useSessionState();
-  const defaultNodeId = voximplantService.nodes[0]?.id ?? 'NODE_1';
+  const { loginDefaults, nodes } = voximplantService;
+  const defaultNodeId = nodes.find((node) => node.id === loginDefaults?.nodeId)?.id
+    ?? nodes[0]?.id ?? 'NODE_1';
 
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(loginDefaults?.username ?? '');
   const [password, setPassword] = useState('');
   const [nodeId, setNodeId] = useState(defaultNodeId);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [credentialsLoaded, setCredentialsLoaded] = useState(false);
-
-  useEffect(() => {
-    loadCredentials().then((saved) => {
-      if (saved) {
-        setUsername(saved.username);
-        setPassword(saved.password);
-        setNodeId(saved.nodeId);
-      }
-      setCredentialsLoaded(true);
-    });
-  }, []);
 
   const progress =
     progressMessages[sessionState] ?? (isSubmitting ? 'Signing in…' : null);
-  const canEdit =
-    credentialsLoaded && !isSubmitting && sessionState === ClientState.Disconnected;
+  const canEdit = !isSubmitting && sessionState === ClientState.Disconnected;
   const canSubmit = canEdit && username.trim().length > 0 && password.length > 0;
 
   const onLogin = async () => {
     Keyboard.dismiss();
-    const credentials = { username: username.trim(), password, nodeId };
     setIsSubmitting(true);
     try {
-      await voximplantService.login(credentials);
-
+      await voximplantService.authenticate({ username: username.trim(), password, nodeId });
     } catch (err) {
       Alert.alert('Login failed', err instanceof Error ? err.message : undefined);
-      return;
     } finally {
       setIsSubmitting(false);
     }
-
-    try {
-      await saveCredentials(credentials);
-    } catch {
-      Alert.alert('Could not save login details');
-    }
-  }
+  };
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -146,7 +122,7 @@ const LoginScreen = () => {
           </View>
           <NodePicker
             style={styles.field}
-            nodes={voximplantService.nodes}
+            nodes={nodes}
             value={nodeId}
             onChange={setNodeId}
             disabled={!canEdit}
