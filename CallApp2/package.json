@@ -1,0 +1,62 @@
+{
+  "name": "callapp2",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "yarn@4.19.0",
+  "main": "index.js",
+  "scripts": {
+    "doctor": "react-native doctor",
+    "typecheck": "tsc --noEmit",
+    "start": "react-native start",
+    "start:reset-cache": "react-native start --reset-cache",
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "deintegrate": "cd ios && pod deintegrate",
+    "clean:android": "del-cli android/build android/app/build",
+    "clean:ios": "del-cli ios/build",
+    "clean": "del-cli android/build android/app/build ios/build",
+    "gen:android": "cd android && ./gradlew generateCodegenArtifactsFromSchema",
+    "gen:ios": "cd ios && RCT_NEW_ARCH_ENABLED=1 bundle exec pod install",
+    "gen:ios:update": "cd ios && RCT_NEW_ARCH_ENABLED=1 bundle exec pod install --repo-update",
+    "gen": "concurrently --names 'gen:android,gen:ios' -c 'yellow,blue' 'yarn gen:android' 'yarn gen:ios'",
+    "bootstrap": "bundle install"
+  },
+  "dependencies": {
+    "@babel/plugin-transform-export-namespace-from": "7.27.1",
+    "@react-native-async-storage/async-storage": "3.1.1",
+    "@react-navigation/native": "7.5.4",
+    "@react-navigation/native-stack": "7.21.0",
+    "@voximplant/react-native-core": "2.0.0",
+    "lucide-react-native": "1.71.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-keychain": "^11.0.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.1",
+    "react-native-worklets": "0.13.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.13",
+    "@babel/preset-env": "7.29.7",
+    "@babel/runtime": "7.29.13",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
+    "@react-native/typescript-config": "0.88.2",
+    "@types/react": "~19.3.0",
+    "babel-plugin-module-resolver": "5.0.3",
+    "babel-plugin-react-compiler": "1.0.0",
+    "concurrently": "10.0.7",
+    "del-cli": "8.0.1",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,57 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# Yarn 4 (keep patches/plugins/releases/sdks/versions, ignore the rest)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Ruby / CocoaPods
+.bundle/
+vendor/bundle
+
+# Android
+/android/build/
+/android/app/build/
+/android/.gradle/
+/android/local.properties
+*.keystore
+!debug.keystore
+*.orig.*
+.kotlin/
+
+# iOS
+/ios/Pods/
+/ios/build/
+*.xcuserstate
+xcuserdata/
+
+# signing / secrets
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
