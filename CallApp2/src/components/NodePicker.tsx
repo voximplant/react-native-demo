@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { Check, ChevronDown, Server } from 'lucide-react-native';
 import { useState } from 'react';
 import {
   Keyboard,
@@ -50,24 +50,22 @@ export const NodePicker = ({
         accessibilityValue={{ text: selected?.label }}
         disabled={disabled}
         onPress={open}>
-        <SymbolView
-          name={{ ios: 'server.rack', android: 'dns', web: 'dns' }}
-          tintColor={AppTheme.text}
-          size={22}
-        />
+        <Server color={AppTheme.text} size={22} />
         <Text style={styles.label}>{selected?.label ?? 'Select node'}</Text>
-        <SymbolView
-          name={{ ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }}
-          tintColor={AppTheme.hint}
-          size={20}
-        />
+        <ChevronDown color={AppTheme.hint} size={20} />
       </Pressable>
 
-      <Modal visible={visible && !disabled} transparent animationType="fade" onRequestClose={close}>
+      <Modal
+        visible={visible && !disabled}
+        transparent
+        animationType="fade"
+        onRequestClose={close}>
         <View style={styles.backdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={close} accessible={false} />
           <View style={styles.dialog} onAccessibilityEscape={close}>
-            <Text style={styles.title} accessibilityRole="header">Select node</Text>
+            <Text style={styles.title} accessibilityRole="header">
+              Select node
+            </Text>
             <ScrollView>
               {nodes.map((node) => (
                 <Pressable
@@ -81,11 +79,7 @@ export const NodePicker = ({
                   }}>
                   <Text style={styles.label}>{node.label}</Text>
                   {node.id === value && (
-                    <SymbolView
-                      name={{ ios: 'checkmark', android: 'check', web: 'check' }}
-                      tintColor={AppTheme.text}
-                      size={20}
-                    />
+                    <Check color={AppTheme.text} size={20} />
                   )}
                 </Pressable>
               ))}

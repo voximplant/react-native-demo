@@ -6,7 +6,7 @@ Voximplant SDK usage lives in [`src/services/voximplant/`](src/services/voximpla
 
 ## Requirements
 
-`@voximplant/react-native-core` includes native code. This app does **not** run in Expo Go. Use a [development build](https://docs.expo.dev/develop/development-builds/introduction/):
+`@voximplant/react-native-core` includes native code, so the app runs from a native build:
 
 ```bash
 yarn ios
@@ -14,15 +14,14 @@ yarn ios
 yarn android
 ```
 
-Do not use Expo Go. After adding or updating `@voximplant/react-native-core`, rebuild the native app (`yarn ios` / `yarn android`), not only `expo start`.
-
-On iOS, `plugins/with-voximplant-ios.js` adds the `VoximplantCore` CocoaPods dependency during prebuild.
+After adding or updating `@voximplant/react-native-core`, rebuild the native app (`yarn ios` / `yarn android`), not only `yarn start`.
 
 ## Get started
 
 ```bash
 yarn install
-npx expo start
+yarn bootstrap   # installs Ruby gems for CocoaPods (iOS)
+yarn start
 ```
 
-After a successful login, the app saves the username, password, and node ID together as one JSON value in Expo SecureStore.
+After a successful login, the app saves the username and node ID in AsyncStorage and keeps the refresh token in the native Keychain.

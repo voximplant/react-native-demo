@@ -3,21 +3,6 @@
 # dependencies
 node_modules/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
 # Metro
 .metro-health-check*
 
@@ -28,7 +13,6 @@ yarn-error.*
 
 # macOS
 .DS_Store
-*.pem
 
 # local env files
 .env*.local
@@ -36,8 +20,38 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-example
+# Yarn 4 (keep patches/plugins/releases/sdks/versions, ignore the rest)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 
-# generated native folders
-/ios
-/android
+# Ruby / CocoaPods
+.bundle/
+vendor/bundle
+
+# Android
+/android/build/
+/android/app/build/
+/android/.gradle/
+/android/local.properties
+*.keystore
+!debug.keystore
+*.orig.*
+.kotlin/
+
+# iOS
+/ios/Pods/
+/ios/build/
+*.xcuserstate
+xcuserdata/
+
+# signing / secrets
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem

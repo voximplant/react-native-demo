@@ -1,34 +1,30 @@
-import type {
-  ClientState as ClientStateType,
-  ConnectionNode,
-} from '@voximplant/react-native-core';
-
-import {
-  clearCredentials,
-  loadCredentials,
-  saveCredentials,
-} from '@/storage/credentials.storage';
-
 import {
   Client,
   ClientState,
-  ConnectionNode as ConnectionNodeValues,
+  type ClientState as ClientStateType,
+  ConnectionNode,
   LoginInvalidPasswordError,
   LoginInvalidUsernameError,
   LoginTokenExpiredError,
-} from './voximplant.bridge';
+} from '@voximplant/react-native-core';
+
+import {
+  clearStoredRefreshToken,
+  loadCredentials,
+  saveCredentials,
+} from '@/storage/credentials.storage';
 
 import { toReadableError } from './voximplant.errors';
 import type { LoginParams, LoginResult, VoxNode } from './voximplant.types';
 
 const buildNodes = (): VoxNode[] =>
-  Object.entries(ConnectionNodeValues).map(([key, value]) => ({
-    id: value,
-    label: key,
+  Object.entries(ConnectionNode).map(([label, id]) => ({
+    id: String(id),
+    label,
   }));
 
 const resolveNode = (nodeId: string): ConnectionNode => {
-  const match = Object.values(ConnectionNodeValues).find(
+  const match = Object.values(ConnectionNode).find(
     (value) => value === nodeId
   );
   if (!match) {
@@ -120,7 +116,7 @@ const authenticate = async ({
   } catch (err) {
     try {
       await client.disconnect();
-    } catch {}
+    } catch { }
     throw toReadableError(err);
   }
 };
@@ -152,8 +148,11 @@ export const voximplantService = {
   authenticate,
 
   logout: async (): Promise<void> => {
-    await clearCredentials();
-    loginDefaults = null;
+    await clearStoredRefreshToken();
+    const saved = await loadCredentials();
+    if (saved) {
+      loginDefaults = { username: saved.username, nodeId: saved.nodeId };
+    }
     await client.disconnect();
   },
 };

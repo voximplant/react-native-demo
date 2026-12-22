@@ -10,7 +10,7 @@ import {
   LoginNetworkIssuesError,
   LoginTimeoutError,
   LoginTokenExpiredError,
-} from './voximplant.bridge';
+} from '@voximplant/react-native-core';
 
 export const toReadableError = (err: unknown): Error => {
   if (err instanceof LoginInvalidPasswordError) {
