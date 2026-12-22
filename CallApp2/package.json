@@ -27,6 +27,7 @@
     "@react-native-async-storage/async-storage": "3.1.1",
     "@react-navigation/native": "7.5.4",
     "@react-navigation/native-stack": "7.21.0",
+    "@voximplant/react-native-calls": "2.0.0",
     "@voximplant/react-native-core": "2.0.0",
     "lucide-react-native": "1.71.0",
     "react": "19.3.0",
