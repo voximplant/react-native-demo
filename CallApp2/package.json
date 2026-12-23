@@ -11,6 +11,7 @@
     "start": "react-native start",
     "start:reset-cache": "react-native start --reset-cache",
     "android": "react-native run-android",
+    "log:android": "react-native log-android",
     "ios": "react-native run-ios",
     "deintegrate": "cd ios && pod deintegrate",
     "clean:android": "del-cli android/build android/app/build",

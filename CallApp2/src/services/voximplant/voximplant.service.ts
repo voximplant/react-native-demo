@@ -76,23 +76,33 @@ const restoreSavedAuthentication = async (): Promise<void> => {
   loginDefaults = { username, nodeId };
   if (!refreshToken) return;
 
-  await connect(nodeId);
-  try {
-    const tokens = await client.refreshTokens(username, refreshToken);
-    await saveCredentials({ username, nodeId, refreshToken: tokens.refreshToken });
-  } catch (err) {
-    if (
-      err instanceof LoginTokenExpiredError ||
-      err instanceof LoginInvalidPasswordError ||
-      err instanceof LoginInvalidUsernameError
-    ) {
-      await saveCredentials({ username, nodeId });
-      return;
-    }
-    throw err;
-  } finally {
-    // Refresh doesn't log in. Release the connection so the user can select any node.
+  if (client.state.value !== ClientState.Disconnected) {
     await client.disconnect();
+  }
+
+  try {
+    await connect(nodeId);
+    try {
+      const tokens = await client.refreshTokens(username, refreshToken);
+      await saveCredentials({
+        username,
+        nodeId,
+        refreshToken: tokens.refreshToken,
+      });
+
+    } catch (err) {
+      if (
+        err instanceof LoginTokenExpiredError ||
+        err instanceof LoginInvalidPasswordError ||
+        err instanceof LoginInvalidUsernameError
+      ) {
+        await saveCredentials({ username, nodeId });
+        return;
+      }
+      throw err;
+    }
+  } finally {
+    notifySessionChange();
   }
 };
 

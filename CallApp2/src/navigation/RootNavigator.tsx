@@ -10,7 +10,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ReconnectingBanner } from '@/components/ReconnectingBanner';
 import { AppTheme } from '@/constants/theme';
 import { useSessionState } from '@/hooks/useSessionState';
-import { voximplantService } from '@/services/voximplant';
+import {
+  resolveCallDisplayName,
+  subscribeIncomingCalls,
+  voximplantService,
+} from '@/services/voximplant';
+import { RejectMode } from '@voximplant/react-native-calls';
 import { ClientState } from '@voximplant/react-native-core';
 import CallScreen from '@/screens/CallScreen';
 import LoginScreen from '@/screens/LoginScreen';
@@ -34,6 +39,7 @@ export const RootNavigator = () => {
     sessionState === ClientState.LoggedIn ||
     (keepCurrentScreen &&
       (currentRoute === 'Main' || currentRoute === 'Call'));
+  const canReceiveCalls = showMain;
 
   useEffect(() => {
     voximplantService
@@ -49,7 +55,7 @@ export const RootNavigator = () => {
       return;
     }
 
-    if (showMain && currentRoute !== 'Main') {
+    if (showMain && currentRoute === 'Login') {
       navigationRef.reset({ index: 0, routes: [{ name: 'Main' }] });
     } else if (!showMain && !keepCurrentScreen && currentRoute !== 'Login') {
       navigationRef.reset({ index: 0, routes: [{ name: 'Login' }] });
@@ -61,6 +67,25 @@ export const RootNavigator = () => {
     currentRoute,
     navigationRef,
   ]);
+
+  useEffect(() => {
+    if (!sessionReady || !navigationRef.isReady() || !canReceiveCalls) {
+      return;
+    }
+
+    return subscribeIncomingCalls((call) => {
+      const route = navigationRef.getCurrentRoute()?.name;
+      if (route === 'Call') {
+        call.reject(RejectMode.Busy);
+        return;
+      }
+
+      navigationRef.navigate('Call', {
+        callId: call.id,
+        destination: resolveCallDisplayName(call, 'Incoming call'),
+      });
+    });
+  }, [sessionReady, canReceiveCalls, navigationRef]);
 
   const syncRoute = () => {
     const route = navigationRef.getCurrentRoute()?.name;
