@@ -45,15 +45,23 @@ const LoginScreen = () => {
   const [nodeId, setNodeId] = useState(defaultNodeId);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const progress =
-    progressMessages[sessionState] ?? (isSubmitting ? 'Signing in…' : null);
-  const canEdit = !isSubmitting && sessionState === ClientState.Disconnected;
+  const loginInFlight =
+    isSubmitting &&
+    (sessionState === ClientState.Connecting ||
+      sessionState === ClientState.Connected ||
+      sessionState === ClientState.LoggingIn ||
+      sessionState === ClientState.Disconnecting);
+  const progress = loginInFlight
+    ? (progressMessages[sessionState] ?? 'Signing in…')
+    : null;
+  const canEdit = !loginInFlight;
   const canSubmit =
     canEdit && username.trim().length > 0 && password.length > 0;
 
   const onLogin = async () => {
     Keyboard.dismiss();
     setIsSubmitting(true);
+
     try {
       await voximplantService.authenticate({
         username: username.trim(),

@@ -43,13 +43,13 @@ const MainScreen = () => {
   useEffect(() => {
     loadCallDestination()
       .then(setDestination)
-      .catch(() => {});
-    ensureMicrophonePermission().catch(() => {});
+      .catch(() => { });
+    ensureMicrophonePermission().catch(() => { });
   }, []);
 
   const onDestinationChange = (value: string) => {
     setDestination(value);
-    saveCallDestination(value).catch(() => {});
+    saveCallDestination(value).catch(() => { });
   };
 
   const onCall = async () => {
@@ -168,7 +168,7 @@ const MainScreen = () => {
             {isCalling ? (
               <ActivityIndicator color={AppTheme.onAction2} />
             ) : (
-              <Phone color={AppTheme.onAction2} size={32} />
+              <Phone color={AppTheme.text} size={26} />
             )}
           </View>
           <Text style={styles.callLabel}>Call</Text>
